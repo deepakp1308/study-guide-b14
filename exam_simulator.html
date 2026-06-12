@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B14 Organisms and Their Environment — Cambridge IGCSE Biology Study Guide — Exam Simulator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; line-height: 1.6; }
+  .header { background: #1a3c5e; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 22px; }
+  .timer { font-size: 28px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .timer.warning { color: #ff9800; }
+  .timer.danger { color: #ff4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .exam-info {
+    background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .exam-info .stat { display: inline-block; margin: 0 16px; }
+  .exam-info .stat-val { font-size: 24px; font-weight: 700; color: #2a5f8f; }
+  .exam-info .stat-label { font-size: 12px; color: #888; }
+  .q-card {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-card .q-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .q-card .q-num { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .q-card .q-marks { font-size: 12px; color: #2a5f8f; font-weight: 600; }
+  .q-card .q-text { font-size: 16px; margin-bottom: 12px; }
+  .q-card textarea {
+    width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  .q-card textarea:focus { border-color: #2a5f8f; outline: none; }
+  .answer-reveal {
+    margin-top: 12px; padding: 12px 16px; background: #f0faf0;
+    border-left: 3px solid #2d8a4e; border-radius: 4px; font-size: 14px;
+    display: none; white-space: pre-wrap;
+  }
+  .answer-reveal.show { display: block; }
+  .controls { text-align: center; margin: 24px 0; }
+  .controls button {
+    padding: 12px 32px; border: none; border-radius: 8px; font-size: 16px;
+    font-weight: 600; cursor: pointer; margin: 0 8px;
+  }
+  .btn-start { background: #2a5f8f; color: white; }
+  .btn-start:hover { background: #1a3c5e; }
+  .btn-submit { background: #2d8a4e; color: white; }
+  .btn-submit:hover { background: #1d6a3e; }
+  .btn-show { background: #e0e0e0; color: #333; }
+  .btn-show:hover { background: #d0d0d0; }
+  .hidden { display: none; }
+  .results {
+    background: white; border-radius: 12px; padding: 32px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .results h2 { font-size: 28px; margin-bottom: 16px; }
+  .results .time-taken { font-size: 18px; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>B14 Organisms and Their Environment — Cambridge IGCSE Biology Study Guide — Exam Simulator</h1>
+  <div class="timer" id="timer">--:--</div>
+</div>
+<div class="container">
+  <div class="exam-info" id="examInfo">
+    <div class="stat"><div class="stat-val" id="totalQ">-</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val" id="totalM">-</div><div class="stat-label">Total Marks</div></div>
+    <div class="stat"><div class="stat-val" id="timeLimit">-</div><div class="stat-label">Minutes</div></div>
+    <div style="margin-top:16px;">
+      <button class="btn-start" id="btnStart" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+  <div id="questionsArea" class="hidden"></div>
+  <div id="submitArea" class="hidden controls">
+    <button class="btn-submit" onclick="submitExam()">Submit &amp; View Answers</button>
+  </div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+<script>
+const EXAM = {"title": "B14 Organisms and Their Environment \u2014 Cambridge IGCSE Biology Study Guide", "timeMinutes": 45, "questions": [{"id": "Question B14.01", "question": "In a desert, kangaroo rats eat seeds of creosote bushes. Some of the kangaroo rats are eaten by kit foxes. Coyotes eat kit foxes. Show this information as a food chain and name the producer.", "answer": "Food chain: Creosote bush \u2192 Kangaroo rat \u2192 Kit fox \u2192 Coyote. The producer is the creosote bush. The kangaroo rat is the primary consumer, the kit fox is the secondary consumer, and the coyote is the tertiary consumer.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.02", "question": "Construct a food chain of your own with a human at the end of it. Label your food chain to show the producer and the different levels of consumers.", "answer": "Example: Wheat (producer) \u2192 Chicken (primary consumer) \u2192 Human (secondary consumer). The wheat is the producer that captures light energy from the Sun. The chicken is a primary consumer (herbivore) that eats the wheat. The human is a secondary consumer that eats the chicken.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.03", "question": "Most food chains have only a few links, and it is very rare to find a food chain that has more than five links in it. Suggest an explanation for this.", "answer": "Energy is lost at each trophic level, mainly through respiration (as heat), uneaten parts, and undigested material. By the time energy has passed through four or five trophic levels, there is not enough energy left to support another level of consumers. This limits the length of food chains.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.04", "question": "A dairy farm in a desert region feeds cattle on soya beans because there is no grass. Explain why this is not an energy-efficient way of producing food for humans.", "answer": "Feeding soya beans to cattle and then eating the cattle or drinking their milk is energy inefficient because energy is lost at each trophic level. The cattle use much of the energy from the soya beans for respiration, movement, and body heat. Only a small proportion of the energy in the soya beans ends up in the meat or milk. It would be more energy efficient for humans to eat the soya beans directly, as this would mean feeding at a lower trophic level where more energy is available.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.05", "question": "Look at the carbon cycle diagram. (a) List the processes that remove carbon dioxide from the air. (b) List the processes that add carbon dioxide to the air.", "answer": "(a) Photosynthesis is the only process that removes carbon dioxide from the air. Plants use carbon dioxide during photosynthesis to make glucose and other organic molecules. (b) Processes that add carbon dioxide to the air include: respiration (by plants, animals, and decomposers) and combustion (burning of fossil fuels and wood).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.06", "question": "Describe how a carbon atom in a lion could become part of a grass plant.", "answer": "When the lion dies, decomposers (bacteria and fungi) break down its body. The decomposers respire, releasing carbon dioxide into the air. Alternatively, the lion may excrete carbon-containing waste products while alive, which decomposers break down. The carbon dioxide released into the air is then absorbed by a grass plant during photosynthesis, where the carbon atom becomes part of a glucose molecule and then potentially part of other organic molecules in the grass.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.07", "question": "Identify the correct definition of a community. A) A group of organisms of the same species living in the same area at the same time. B) All the populations of different species living in the same area at the same time. C) A unit containing organisms and their environment, interacting with one another. D) The place where a group of organisms is adapted to live.", "answer": "B \u2014 All the populations of different species living in the same area at the same time. (Option A describes a population, option C describes an ecosystem, and option D describes a habitat.)", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.08", "question": "Organisms that feed at the fifth trophic level are rarer than those that feed at the fourth trophic level. Identify the correct explanation for this.", "answer": "A \u2014 Energy is lost to the environment each time it is transferred from one trophic level to the next. At each trophic level, organisms use energy for respiration and not all energy is passed on. By the fifth trophic level, very little energy remains to support organisms, so fewer can survive.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.09", "question": "A food web shows: grass and ladysmock are eaten by rabbits, short-tailed field voles, and caterpillars. Caterpillars are eaten by robins. Short-tailed field voles are eaten by foxes and kestrels. Robins are eaten by kestrels. Rabbits are eaten by foxes. Explain what the arrows in a food web represent.", "answer": "The arrows in a food web represent the direction of energy transfer \u2014 they point from the organism being eaten to the organism doing the eating. Each arrow shows that chemical energy in food passes from one organism to another.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.10", "question": "Using the food web from Question B14.09, predict and explain two different ways in which a decrease in the population of short-tailed field voles could affect the population of rabbits.", "answer": "Way 1: The rabbit population could decrease because foxes that previously ate field voles would now eat more rabbits to compensate, increasing predation pressure on rabbits. Way 2: The rabbit population could increase because there would be less competition for grass \u2014 field voles and rabbits both eat grass, so with fewer field voles, there would be more food available for rabbits, allowing more to survive and reproduce.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.11", "question": "Give an approximate value for the percentage of air that is carbon dioxide, and name the part of a leaf through which carbon dioxide diffuses.", "answer": "Carbon dioxide makes up approximately 0.04% of the air. Carbon dioxide diffuses into the leaf through the stomata (tiny pores found mainly on the underside of leaves).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.12", "question": "Describe how fossil fuels are formed, and how the carbon in them is returned to the air.", "answer": "Fossil fuels are formed when dead organisms and waste materials are not broken down by decomposers, typically in places with little oxygen such as the deep oceans or waterlogged ground. The remains become buried in sediments. Over millions of years, subjected to high pressures and temperatures, they are gradually changed into coal, oil, or natural gas. The carbon in fossil fuels is returned to the air when the fuels are burnt (combustion). During combustion, the carbon combines with oxygen from the air to form carbon dioxide, which is released into the atmosphere.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.13", "question": "Explain why plants are called producers and give an example of how a primary consumer differs from a secondary consumer.", "answer": "Plants are called producers because they produce energy-containing organic nutrients (such as glucose) from inorganic substances (carbon dioxide and water) using energy from sunlight through photosynthesis. They produce the food that all other organisms in the food chain depend on. A primary consumer eats plants directly (e.g., a grasshopper eating leaves), while a secondary consumer eats primary consumers (e.g., a flycatcher eating a grasshopper). The key difference is their position in the food chain and what they feed on.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question B14.14", "question": "Explain the impact that introducing foreign species can have on native species. Use the example of New Zealand in your answer.", "answer": "Introducing foreign species can have devastating effects on native species. In New Zealand, which had no mammalian predators for millions of years, many birds evolved to be flightless and nest on the ground. When humans arrived, they introduced rats, rabbits, stoats, and possums. These foreign species competed with native species for food and also preyed on the eggs and chicks of ground-nesting birds. As a result, 53 species of native birds have become extinct since humans arrived. Foreign species disrupt food webs because native organisms have not evolved defences against them.\n\n---\n\n## Key Formulas and Concepts\n\n1. Energy flow direction: Sun \u2192 Producers \u2192 Primary consumers \u2192 Secondary consumers \u2192 Tertiary consumers \u2192 Environment (as heat)\n2. Food chain notation uses arrows pointing in th", "marks": 2, "hasImage": false, "imagePath": null}], "totalMarks": 28};
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = null;
+
+document.getElementById('totalQ').textContent = EXAM.questions.length;
+document.getElementById('totalM').textContent = EXAM.totalMarks;
+document.getElementById('timeLimit').textContent = EXAM.timeMinutes;
+
+function startExam() {
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  document.getElementById('submitArea').classList.remove('hidden');
+  secondsLeft = EXAM.timeMinutes * 60;
+  startTime = Date.now();
+  renderQuestions();
+  timerInterval = setInterval(tick, 1000);
+  tick();
+}
+
+function tick() {
+  secondsLeft--;
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (secondsLeft < 300 ? (secondsLeft < 60 ? ' danger' : ' warning') : '');
+  if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+
+function renderQuestions() {
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+  EXAM.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} — ${q.id}</span>
+        <span class="q-marks">[${q.marks} marks]</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <textarea id="ans_${i}" placeholder="Write your answer here..."></textarea>
+      <div class="answer-reveal" id="reveal_${i}"><b>Model Answer:</b><br>${q.answer}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  document.getElementById('submitArea').classList.add('hidden');
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.add('show'));
+  document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+  document.getElementById('timer').textContent = 'DONE';
+  document.getElementById('timer').className = 'timer';
+
+  const results = document.getElementById('resultsArea');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="results">
+      <h2>Exam Complete</h2>
+      <div class="time-taken">Time taken: ${m}m ${s}s</div>
+      <p style="margin-top:12px;color:#555;">Model answers shown below each question. Review your responses.</p>
+    </div>
+  `;
+
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_exam_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), questions: EXAM.questions.length, totalMarks: EXAM.totalMarks, timeSec: elapsed });
+    localStorage.setItem('sf_exam_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
